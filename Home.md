@@ -532,9 +532,10 @@ password = ""                # Authentication password
 [geoip]
 # GeoIP Configuration
 enabled = true               # Enable GeoIP lookups
-database_path = "~/.logsentinelai/GeoLite2-Country.mmdb"
-auto_update = true           # Auto-update database
-update_interval = 7          # Update interval (days)
+database_path = "~/.logsentinelai/GeoLite2-City.mmdb"  # City database includes coordinates
+fallback_country = "Unknown" # Fallback for unknown IPs
+cache_size = 1000           # Cache size for performance
+include_private_ips = false # Include private IPs in processing
 
 [analysis]
 # Analysis Configuration
@@ -590,8 +591,12 @@ file = ""                   # Log file path (empty = stdout)
   },
   "enrichment": {
     "geoip": {
-      "country": "United States",
-      "country_code": "US"
+      "ip": "192.168.1.100",
+      "country_code": "US",
+      "country_name": "United States",
+      "city": "New York",
+      "latitude": 40.7128,
+      "longitude": -74.0060
     },
     "reputation": {
       "is_known_bad": false,
@@ -643,11 +648,14 @@ curl -H "Authorization: Bearer $OPENAI_API_KEY" \
 
 **Solutions**:
 ```bash
-# Re-download database
-logsentinelai-geoip-download --force
+# Re-download database (City database includes coordinates)
+logsentinelai-geoip-download
 
-# Check database location
-ls -la ~/.logsentinelai/
+# Check database location and verify it's the City database
+ls -la ~/.logsentinelai/GeoLite2-City.mmdb
+
+# Test GeoIP functionality
+python -c "from logsentinelai.core.geoip import get_geoip_lookup; g=get_geoip_lookup(); print(g.lookup_geoip('8.8.8.8'))"
 ```
 
 #### 3. "Elasticsearch Connection Failed"
@@ -767,7 +775,13 @@ es_client.index_security_event(event_data)
 from logsentinelai.core.geoip import GeoIPLookup
 
 geoip = GeoIPLookup()
-country = geoip.lookup_country("192.168.1.1")
+# Get comprehensive location data including coordinates
+location = geoip.lookup_geoip("8.8.8.8")
+# Returns: {"ip": "8.8.8.8", "country_code": "US", "country_name": "United States", 
+#           "city": "Mountain View", "latitude": 37.406, "longitude": -122.078}
+
+# Legacy method for backward compatibility (country only)
+country = geoip.lookup_country("8.8.8.8")
 ```
 
 ### Custom Analysis
