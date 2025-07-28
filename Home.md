@@ -777,7 +777,7 @@ from logsentinelai.core.geoip import GeoIPLookup
 geoip = GeoIPLookup()
 # Get comprehensive location data including coordinates
 location = geoip.lookup_geoip("8.8.8.8")
-# Returns: {"ip": "8.8.8.8", "country_code": "US", "country_name": "United States", 
+# Returns: {"ip": "8.8.8.8", "country_code": "US", "country_name": "United States",
 #           "city": "Mountain View", "latitude": 37.406, "longitude": -122.078}
 
 # Legacy method for backward compatibility (country only)
