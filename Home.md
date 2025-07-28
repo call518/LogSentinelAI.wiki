@@ -347,6 +347,8 @@ Default ILM policy:
 
 ## Remote Log Analysis via SSH
 
+> **⚠️ Important**: For SSH connections, the target host must be added to your system's known_hosts file first. Run `ssh-keyscan -H <hostname> >> ~/.ssh/known_hosts` or manually connect once to accept the host key.
+
 ### Configuration
 ```toml
 [ssh]
