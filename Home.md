@@ -1,6 +1,12 @@
 
 # LogSentinelAI Wiki
 
+
+Welcome to the LogSentinelAI Wiki! This comprehensive guide covers everything you need to know about using LogSentinelAI for intelligent log analysis.
+
+## 📚 Table of Contents
+### Core Concepts
+- [Declarative Extraction](#declarative-extraction-schema-driven-ai-log-structuring)
 ## Declarative Extraction: Schema-Driven AI Log Structuring
 
 LogSentinelAI's core feature is **Declarative Extraction**. In each analyzer, you simply declare the result structure (Pydantic class) you want, and the LLM automatically analyzes logs and returns results in that structure as JSON. No complex parsing or post-processing—just declare the fields you want, and the AI fills them in.
@@ -60,10 +66,6 @@ class MyPacketResult(BaseModel):
 
 By declaring only the result structure you want in each analyzer, the LLM automatically returns results in that structure—no manual parsing required.
 
-
-Welcome to the LogSentinelAI Wiki! This comprehensive guide covers everything you need to know about using LogSentinelAI for intelligent log analysis.
-
-## 📚 Table of Contents
 
 ### User Guides
 - [Analyzing Different Log Types](#analyzing-different-log-types)
