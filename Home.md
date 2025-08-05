@@ -1,4 +1,3 @@
-
 # LogSentinelAI Wiki
 
 
@@ -284,13 +283,20 @@ logsentinelai-httpd-access \
 
 ## Real-time Monitoring
 
+### Real-time Mode Behavior
+Real-time monitoring in LogSentinelAI works with **new logs only**:
+- Starts monitoring from the **current end of the log file**
+- Only processes **newly added log entries** after the monitoring starts
+- **Past logs are never processed** - this ensures true real-time behavior
+- If monitoring is stopped and restarted, it continues from the current file position (not from where it was previously stopped)
+
 ### Monitor Mode
 ```bash
 # Monitor Apache logs in real-time
-logsentinelai-httpd-access /var/log/apache2/access.log --monitor
+logsentinelai-httpd-access --mode realtime
 
-# With sampling (analyze every 100th entry)
-logsentinelai-httpd-access /var/log/apache2/access.log --monitor --sample-rate 100
+# With custom sampling threshold
+logsentinelai-httpd-access --mode realtime --sampling-threshold 200
 ```
 
 ### Monitoring Features
@@ -677,7 +683,7 @@ from logsentinelai.core.geoip import GeoIPLookup
 geoip = GeoIPLookup()
 # Get comprehensive location data including coordinates
 location = geoip.lookup_geoip("8.8.8.8")
-# Returns: {"ip": "8.8.8.8", "country_code": "US", "country_name": "United States", 
+# Returns: {"ip": "8.8.8.8", "country_code": "US", "country_name": "United States",
 #           "city": "Mountain View", "latitude": 37.406, "longitude": -122.078}
 
 # Legacy method for backward compatibility (country only)
